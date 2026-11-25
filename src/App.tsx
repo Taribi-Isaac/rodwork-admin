@@ -9,6 +9,7 @@ import DashboardPage from './pages/DashboardPage'
 import LoginPage from './pages/LoginPage'
 import ProviderDetailPage from './pages/ProviderDetailPage'
 import ProvidersPage from './pages/ProvidersPage'
+import ReportsPage from './pages/ReportsPage'
 
 export default function App() {
   const [queryClient] = useState(
@@ -38,10 +39,7 @@ export default function App() {
                   path="taxonomy"
                   element={<Placeholder title="Taxonomy" />}
                 />
-                <Route
-                  path="reports"
-                  element={<Placeholder title="Reports" />}
-                />
+                <Route path="reports" element={<ReportsPage />} />
                 <Route path="staff" element={<Placeholder title="Staff" />} />
                 <Route
                   path="settings"

@@ -11,7 +11,7 @@ const NAV_ITEMS: NavItem[] = [
   { label: 'Dashboard', to: '/', permission: 'dashboard.view' },
   { label: 'Providers', to: '/providers', permission: 'provider.suspend' },
   { label: 'Taxonomy', to: '/taxonomy', permission: 'taxonomy.manage' },
-  { label: 'Reports', to: '/reports', permission: 'reports.view' },
+  { label: 'Reports', to: '/reports', permission: 'moderation.review' },
   { label: 'Staff', to: '/staff', permission: 'staff.manage' },
   { label: 'Settings', to: '/settings', permission: 'settings.manage' },
 ]
@@ -21,7 +21,7 @@ function mockHasPermission(roles: string[] | undefined, permission: string): boo
   if (!roles || roles.length === 0) return false
   if (roles.includes('Super Administrator')) return true
   const roleMap: Record<string, string[]> = {
-    Moderator: ['dashboard.view', 'reports.view', 'moderation.review'],
+    Moderator: ['dashboard.view', 'moderation.review'],
     'Taxonomy Editor': ['dashboard.view', 'taxonomy.manage'],
   }
   return roles.some((role) => (roleMap[role] ?? []).includes(permission))
