@@ -85,6 +85,7 @@ export default function ProviderDetailPage() {
             <button
               type="button"
               disabled={busy}
+              aria-label={`Suspend provider ${data.display_name || id}`}
               onClick={() => {
                 if (
                   window.confirm(
@@ -94,7 +95,7 @@ export default function ProviderDetailPage() {
                   suspendMutation.mutate()
                 }
               }}
-              className="rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-60"
+              className="rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700 disabled:opacity-60"
             >
               Suspend Provider
             </button>
@@ -102,6 +103,7 @@ export default function ProviderDetailPage() {
             <button
               type="button"
               disabled={busy}
+              aria-label={`Reinstate provider ${data.display_name || id}`}
               onClick={() => {
                 if (
                   window.confirm(
@@ -111,7 +113,7 @@ export default function ProviderDetailPage() {
                   reinstateMutation.mutate()
                 }
               }}
-              className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-60"
+              className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 disabled:opacity-60"
             >
               Reinstate Provider
             </button>

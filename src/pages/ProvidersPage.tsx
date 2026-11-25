@@ -35,9 +35,10 @@ export default function ProvidersPage() {
           </p>
         </div>
         <div className="flex flex-wrap gap-3">
-          <label className="block text-sm">
+          <label htmlFor="providers-search" className="block text-sm">
             <span className="mb-1 block font-medium text-slate-700">Search</span>
             <input
+              id="providers-search"
               type="search"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
@@ -45,11 +46,12 @@ export default function ProvidersPage() {
               className="w-56 rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-rodwork-blue focus:ring-2 focus:ring-rodwork-cyan"
             />
           </label>
-          <label className="block text-sm">
+          <label htmlFor="providers-onboarding-state" className="block text-sm">
             <span className="mb-1 block font-medium text-slate-700">
               Onboarding State
             </span>
             <select
+              id="providers-onboarding-state"
               value={onboardingState}
               onChange={(e) => setOnboardingState(e.target.value)}
               className="w-52 rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-rodwork-blue focus:ring-2 focus:ring-rodwork-cyan"

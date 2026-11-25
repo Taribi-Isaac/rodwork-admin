@@ -35,14 +35,17 @@ export default function AdminLayout() {
 
   return (
     <div className="flex min-h-svh bg-slate-100">
-      <aside className="flex w-60 flex-col bg-rodwork-blue text-white">
+      <aside
+        className="flex w-60 flex-col bg-rodwork-blue text-white"
+        aria-label="Admin navigation"
+      >
         <div className="border-b border-white/10 px-5 py-5">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-rodwork-cyan">
             Rodwork
           </p>
           <p className="mt-1 text-sm text-white/80">Admin Panel</p>
         </div>
-        <nav className="flex-1 space-y-1 px-3 py-4">
+        <nav className="flex-1 space-y-1 px-3 py-4" aria-label="Primary">
           {visibleNav.map((item) => (
             <NavLink
               key={item.to}
@@ -50,7 +53,7 @@ export default function AdminLayout() {
               end={item.to === '/'}
               className={({ isActive }) =>
                 [
-                  'block rounded-lg px-3 py-2 text-sm font-medium transition',
+                  'block rounded-lg px-3 py-2 text-sm font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rodwork-cyan',
                   isActive
                     ? 'bg-rodwork-cyan text-rodwork-blue'
                     : 'text-white/85 hover:bg-white/10',
@@ -71,13 +74,14 @@ export default function AdminLayout() {
             <button
               type="button"
               onClick={logout}
-              className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
+              aria-label="Log out of admin panel"
+              className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rodwork-blue"
             >
               Logout
             </button>
           </div>
         </header>
-        <main className="flex-1 p-6">
+        <main id="admin-main" className="flex-1 p-6" tabIndex={-1}>
           <Outlet />
         </main>
       </div>

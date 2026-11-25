@@ -175,6 +175,7 @@ export default function ReportsPage() {
                 <button
                   type="button"
                   disabled={resolveMutation.isPending}
+                  aria-label={`Suspend provider for report ${selected.id}`}
                   onClick={() => {
                     if (
                       window.confirm(
@@ -188,13 +189,14 @@ export default function ReportsPage() {
                       })
                     }
                   }}
-                  className="rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-60"
+                  className="rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700 disabled:opacity-60"
                 >
                   Suspend Provider
                 </button>
                 <button
                   type="button"
                   disabled={resolveMutation.isPending}
+                  aria-label={`Dismiss report ${selected.id}`}
                   onClick={() => {
                     resolveMutation.mutate({
                       id: selected.id,
@@ -202,7 +204,7 @@ export default function ReportsPage() {
                       reason: 'admin_moderation_queue',
                     })
                   }}
-                  className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-60"
+                  className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rodwork-blue disabled:opacity-60"
                 >
                   Dismiss Report
                 </button>

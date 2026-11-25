@@ -54,17 +54,18 @@ export default function LoginPage() {
         <form onSubmit={onSubmit} className="space-y-4" noValidate>
           <div>
             <label
-              htmlFor="email"
+              htmlFor="admin-email"
               className="mb-1 block text-sm font-medium text-slate-700"
             >
               Email
             </label>
             <input
-              id="email"
+              id="admin-email"
               name="email"
               type="email"
               autoComplete="username"
               required
+              aria-required="true"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               className="w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-900 outline-none ring-rodwork-cyan focus:border-rodwork-blue focus:ring-2"
@@ -73,17 +74,18 @@ export default function LoginPage() {
 
           <div>
             <label
-              htmlFor="password"
+              htmlFor="admin-password"
               className="mb-1 block text-sm font-medium text-slate-700"
             >
               Password
             </label>
             <input
-              id="password"
+              id="admin-password"
               name="password"
               type="password"
               autoComplete="current-password"
               required
+              aria-required="true"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               className="w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-900 outline-none ring-rodwork-cyan focus:border-rodwork-blue focus:ring-2"
@@ -99,7 +101,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full rounded-lg bg-rodwork-blue px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#000088] disabled:cursor-not-allowed disabled:opacity-60"
+            className="w-full rounded-lg bg-rodwork-blue px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#000088] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rodwork-cyan disabled:cursor-not-allowed disabled:opacity-60"
           >
             {submitting ? 'Signing in…' : 'Sign in'}
           </button>
