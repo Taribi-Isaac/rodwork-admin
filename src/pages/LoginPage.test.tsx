@@ -12,6 +12,7 @@ vi.mock('../lib/api', async () => {
     ...actual,
     api: {
       post: vi.fn(),
+      get: vi.fn(),
     },
   }
 })
@@ -20,6 +21,7 @@ describe('LoginPage', () => {
   beforeEach(() => {
     localStorage.clear()
     vi.mocked(api.post).mockReset()
+    vi.mocked(api.get).mockReset()
   })
 
   it('renders email and password fields and submits login', async () => {
@@ -34,6 +36,13 @@ describe('LoginPage', () => {
           account_status: 'active',
           roles: ['Super Administrator'],
         },
+      },
+    })
+    vi.mocked(api.get).mockResolvedValue({
+      data: {
+        roles: ['Super Administrator'],
+        permissions: ['staff.manage', 'taxonomy.manage'],
+        is_super_administrator: true,
       },
     })
 

@@ -4,11 +4,12 @@ import { useAuth } from '../contexts/AuthContext'
 type NavItem = {
   label: string
   to: string
-  permission: string
+  /** When null, visible to any authenticated admin. */
+  permission: string | null
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { label: 'Dashboard', to: '/', permission: 'dashboard.view' },
+  { label: 'Dashboard', to: '/', permission: null },
   { label: 'Providers', to: '/providers', permission: 'provider.suspend' },
   { label: 'Taxonomy', to: '/taxonomy', permission: 'taxonomy.manage' },
   { label: 'Reports', to: '/reports', permission: 'moderation.review' },
@@ -16,22 +17,13 @@ const NAV_ITEMS: NavItem[] = [
   { label: 'Settings', to: '/settings', permission: 'settings.manage' },
 ]
 
-/** Mock RBAC until live permission APIs are wired. Super Admin sees all. */
-function mockHasPermission(roles: string[] | undefined, permission: string): boolean {
-  if (!roles || roles.length === 0) return false
-  if (roles.includes('Super Administrator')) return true
-  const roleMap: Record<string, string[]> = {
-    Moderator: ['dashboard.view', 'moderation.review'],
-    'Taxonomy Editor': ['dashboard.view', 'taxonomy.manage'],
-  }
-  return roles.some((role) => (roleMap[role] ?? []).includes(permission))
-}
-
 export default function AdminLayout() {
-  const { user, logout } = useAuth()
-  const visibleNav = NAV_ITEMS.filter((item) =>
-    mockHasPermission(user?.roles, item.permission),
-  )
+  const { user, logout, hasPermission, isSuperAdministrator } = useAuth()
+  const visibleNav = NAV_ITEMS.filter((item) => {
+    if (item.permission === null) return true
+    if (isSuperAdministrator) return true
+    return hasPermission(item.permission)
+  })
 
   return (
     <div className="flex min-h-svh bg-slate-100">
@@ -70,7 +62,9 @@ export default function AdminLayout() {
         <header className="flex items-center justify-between border-b border-slate-200 bg-white px-6 py-4">
           <h1 className="text-lg font-semibold text-slate-900">Admin</h1>
           <div className="flex items-center gap-4">
-            <span className="text-sm text-slate-600">{user?.email}</span>
+            <span className="text-sm text-slate-600">
+              {user?.name || user?.email}
+            </span>
             <button
               type="button"
               onClick={logout}
