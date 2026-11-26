@@ -213,6 +213,37 @@ export default function ProviderDetailPage() {
         )}
       </InfoCard>
 
+      <InfoCard title="Active Promotions">
+        {(data.promotions ?? []).filter((p) => p.is_active).length === 0 ? (
+          <p className="text-sm text-slate-500">No active promotions.</p>
+        ) : (
+          <ul className="space-y-3" data-testid="provider-active-promotions">
+            {(data.promotions ?? [])
+              .filter((p) => p.is_active)
+              .map((promo) => (
+                <li
+                  key={promo.id}
+                  className="rounded-lg border border-orange-200 bg-orange-50 px-3 py-2 text-sm"
+                >
+                  <p className="font-medium text-slate-800">
+                    {promo.service_category?.name ?? 'All categories'} ·{' '}
+                    {promo.status}
+                  </p>
+                  <p className="mt-1 text-slate-600">
+                    {promo.starts_at
+                      ? new Date(promo.starts_at).toLocaleString()
+                      : '—'}{' '}
+                    →{' '}
+                    {promo.ends_at
+                      ? new Date(promo.ends_at).toLocaleString()
+                      : '—'}
+                  </p>
+                </li>
+              ))}
+          </ul>
+        )}
+      </InfoCard>
+
       <InfoCard title="Transactions">
         {(data.transactions ?? []).length === 0 ? (
           <p className="text-sm text-slate-500">No payment history.</p>
@@ -224,7 +255,7 @@ export default function ProviderDetailPage() {
                 className="rounded-lg border border-slate-200 px-3 py-2 text-sm"
               >
                 <p className="font-medium text-slate-800">
-                  {tx.purpose} · {tx.status}
+                  {purposeLabel(tx.purpose)} · {tx.status}
                 </p>
                 <p className="mt-1 text-slate-600">
                   {tx.currency} {tx.amount} · {tx.reference}
@@ -241,6 +272,16 @@ export default function ProviderDetailPage() {
       </InfoCard>
     </div>
   )
+}
+
+function purposeLabel(purpose: string): string {
+  if (purpose === 'promotion') {
+    return 'promotion'
+  }
+  if (purpose === 'premium') {
+    return 'premium'
+  }
+  return purpose
 }
 
 function InfoCard({

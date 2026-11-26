@@ -72,6 +72,26 @@ describe('ProviderDetailPage', () => {
           purpose: 'premium',
           created_at: '2026-11-01T10:00:00Z',
         },
+        {
+          id: 12,
+          reference: 'RW_PROMO_TX',
+          amount: '1000.00',
+          currency: 'NGN',
+          status: 'success',
+          purpose: 'promotion',
+          created_at: '2026-11-20T10:00:00Z',
+        },
+      ],
+      promotions: [
+        {
+          id: 3,
+          status: 'active',
+          starts_at: '2026-11-20T10:00:00Z',
+          ends_at: '2026-11-27T10:00:00Z',
+          is_active: true,
+          service_category: { id: 9, name: 'Plumbing', slug: 'plumbing' },
+          transaction_id: 12,
+        },
       ],
     })
 
@@ -83,6 +103,8 @@ describe('ProviderDetailPage', () => {
     expect(screen.getAllByText('Plumbing').length).toBeGreaterThan(0)
     expect(screen.getByText('Yaba')).toBeInTheDocument()
     expect(screen.getByText(/RW_ADMIN_TX/)).toBeInTheDocument()
+    expect(screen.getByText(/promotion · success/i)).toBeInTheDocument()
+    expect(screen.getByTestId('provider-active-promotions')).toBeInTheDocument()
     expect(
       screen.getByRole('button', { name: /suspend provider/i }),
     ).toBeInTheDocument()

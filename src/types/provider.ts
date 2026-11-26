@@ -42,6 +42,16 @@ export type ProviderTransaction = {
   created_at: string | null
 }
 
+export type ProviderPromotion = {
+  id: number
+  status: string
+  starts_at: string | null
+  ends_at: string | null
+  is_active: boolean
+  service_category: ProviderService | null
+  transaction_id: number | null
+}
+
 export type ProviderDetail = {
   id: number
   display_name: string | null
@@ -62,6 +72,7 @@ export type ProviderDetail = {
   coverage_areas: ProviderCoverageArea[]
   services: ProviderService[]
   transactions?: ProviderTransaction[]
+  promotions?: ProviderPromotion[]
 }
 
 export const ONBOARDING_STATE_OPTIONS = [
