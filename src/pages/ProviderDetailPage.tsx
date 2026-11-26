@@ -69,9 +69,19 @@ export default function ProviderDetailPage() {
           >
             ← Providers
           </Link>
-          <h2 className="mt-2 text-2xl font-semibold text-slate-900">
-            {data.display_name || 'Unnamed provider'}
-          </h2>
+          <div className="mt-2 flex flex-wrap items-center gap-3">
+            <h2 className="text-2xl font-semibold text-slate-900">
+              {data.display_name || 'Unnamed provider'}
+            </h2>
+            {data.is_premium ? (
+              <span
+                className="rounded-full bg-amber-400 px-3 py-1 text-xs font-bold uppercase tracking-wide text-amber-950"
+                data-testid="premium-badge"
+              >
+                Premium
+              </span>
+            ) : null}
+          </div>
           <div className="mt-2 flex flex-wrap items-center gap-3">
             <StateBadge state={data.onboarding_state} />
             <span className="text-sm text-slate-600">
@@ -136,6 +146,18 @@ export default function ProviderDetailPage() {
             value={data.is_discoverable ? 'Yes' : 'No'}
           />
           <InfoRow
+            label="Premium"
+            value={data.is_premium ? 'Yes' : 'No'}
+          />
+          <InfoRow
+            label="Premium expires"
+            value={
+              data.premium_expires_at
+                ? new Date(data.premium_expires_at).toLocaleString()
+                : null
+            }
+          />
+          <InfoRow
             label="Joined"
             value={
               data.created_at
@@ -184,6 +206,33 @@ export default function ProviderDetailPage() {
                   {area.radius_meters
                     ? ` · ${area.radius_meters}m radius`
                     : null}
+                </p>
+              </li>
+            ))}
+          </ul>
+        )}
+      </InfoCard>
+
+      <InfoCard title="Transactions">
+        {(data.transactions ?? []).length === 0 ? (
+          <p className="text-sm text-slate-500">No payment history.</p>
+        ) : (
+          <ul className="space-y-3" data-testid="provider-transactions">
+            {(data.transactions ?? []).map((tx) => (
+              <li
+                key={tx.id}
+                className="rounded-lg border border-slate-200 px-3 py-2 text-sm"
+              >
+                <p className="font-medium text-slate-800">
+                  {tx.purpose} · {tx.status}
+                </p>
+                <p className="mt-1 text-slate-600">
+                  {tx.currency} {tx.amount} · {tx.reference}
+                </p>
+                <p className="mt-1 text-xs text-slate-400">
+                  {tx.created_at
+                    ? new Date(tx.created_at).toLocaleString()
+                    : '—'}
                 </p>
               </li>
             ))}

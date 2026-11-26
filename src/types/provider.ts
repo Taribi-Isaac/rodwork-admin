@@ -32,6 +32,16 @@ export type ProviderCoverageArea = {
   service_category: ProviderService | null
 }
 
+export type ProviderTransaction = {
+  id: number
+  reference: string
+  amount: string
+  currency: string
+  status: string
+  purpose: string
+  created_at: string | null
+}
+
 export type ProviderDetail = {
   id: number
   display_name: string | null
@@ -39,6 +49,8 @@ export type ProviderDetail = {
   onboarding_state: string
   is_mobile: boolean
   is_discoverable: boolean
+  is_premium?: boolean
+  premium_expires_at?: string | null
   created_at: string | null
   user: {
     id: number | null
@@ -49,6 +61,7 @@ export type ProviderDetail = {
   }
   coverage_areas: ProviderCoverageArea[]
   services: ProviderService[]
+  transactions?: ProviderTransaction[]
 }
 
 export const ONBOARDING_STATE_OPTIONS = [
