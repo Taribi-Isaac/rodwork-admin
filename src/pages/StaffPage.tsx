@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useMemo, useState } from 'react'
 import toast from 'react-hot-toast'
+import { useAuth } from '../contexts/AuthContext'
 import {
   createStaff,
   fetchRoles,
@@ -11,6 +12,7 @@ import {
 
 export default function StaffPage() {
   const queryClient = useQueryClient()
+  const { isSuperAdministrator } = useAuth()
   const [modalOpen, setModalOpen] = useState(false)
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
@@ -26,10 +28,12 @@ export default function StaffPage() {
     queryFn: fetchRoles,
   })
 
-  const assignableRoles = useMemo(
-    () => (rolesQuery.data ?? []).filter((r) => !r.is_super_administrator),
-    [rolesQuery.data],
-  )
+  // Super Admins may create additional Super Admins. Non-supers cannot.
+  const assignableRoles = useMemo(() => {
+    const roles = rolesQuery.data ?? []
+    if (isSuperAdministrator) return roles
+    return roles.filter((r) => !r.is_super_administrator)
+  }, [rolesQuery.data, isSuperAdministrator])
 
   const createMutation = useMutation({
     mutationFn: () =>

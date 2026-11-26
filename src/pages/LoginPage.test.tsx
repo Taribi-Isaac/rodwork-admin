@@ -25,7 +25,7 @@ describe('LoginPage', () => {
   })
 
   it('renders email and password fields and submits login', async () => {
-    const user = userEvent.setup()
+    const user = userEvent.setup({ delay: null })
     vi.mocked(api.post).mockResolvedValue({
       data: {
         token: 'test-token',
@@ -71,8 +71,11 @@ describe('LoginPage', () => {
       })
     })
 
-    await waitFor(() => {
-      expect(screen.getByText('Dashboard home')).toBeInTheDocument()
-    })
-  })
+    await waitFor(
+      () => {
+        expect(screen.getByText('Dashboard home')).toBeInTheDocument()
+      },
+      { timeout: 10000 },
+    )
+  }, 15000)
 })

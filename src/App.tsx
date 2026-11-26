@@ -10,6 +10,7 @@ import LoginPage from './pages/LoginPage'
 import ProviderDetailPage from './pages/ProviderDetailPage'
 import ProvidersPage from './pages/ProvidersPage'
 import ReportsPage from './pages/ReportsPage'
+import RolesPage from './pages/RolesPage'
 import StaffPage from './pages/StaffPage'
 import TaxonomyPage from './pages/TaxonomyPage'
 
@@ -40,6 +41,7 @@ export default function App() {
                 <Route path="taxonomy" element={<TaxonomyPage />} />
                 <Route path="reports" element={<ReportsPage />} />
                 <Route path="staff" element={<StaffPage />} />
+                <Route path="roles" element={<RolesPage />} />
                 <Route
                   path="settings"
                   element={<Placeholder title="Settings" />}
