@@ -7,6 +7,7 @@ import ProtectedRoute from './components/ProtectedRoute'
 import { AuthProvider } from './contexts/AuthContext'
 import DashboardPage from './pages/DashboardPage'
 import LoginPage from './pages/LoginPage'
+import PlansPage from './pages/PlansPage'
 import ProviderDetailPage from './pages/ProviderDetailPage'
 import ProvidersPage from './pages/ProvidersPage'
 import ReportsPage from './pages/ReportsPage'
@@ -42,6 +43,7 @@ export default function App() {
                 <Route path="reports" element={<ReportsPage />} />
                 <Route path="staff" element={<StaffPage />} />
                 <Route path="roles" element={<RolesPage />} />
+                <Route path="plans" element={<PlansPage />} />
                 <Route
                   path="settings"
                   element={<Placeholder title="Settings" />}

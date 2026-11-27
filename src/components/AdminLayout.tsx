@@ -15,6 +15,7 @@ const NAV_ITEMS: NavItem[] = [
   { label: 'Reports', to: '/reports', permission: 'moderation.review' },
   { label: 'Staff', to: '/staff', permission: 'staff.manage' },
   { label: 'Roles', to: '/roles', permission: 'staff.manage' },
+  { label: 'Plans', to: '/plans', permission: 'config.manage' },
   { label: 'Settings', to: '/settings', permission: 'settings.manage' },
 ]
 
