@@ -142,7 +142,16 @@ export default function PlansPage() {
                       {plan.type}
                     </td>
                     <td className="px-4 py-3 text-slate-700">
-                      {formatPlanPriceNgn(plan.price)}
+                      <div>{formatPlanPriceNgn(plan.price)}</div>
+                      {plan.type === 'promotion' ? (
+                        <div
+                          className="mt-1 text-xs text-emerald-700"
+                          data-testid={`plan-premium-price-${plan.id}`}
+                        >
+                          Premium (20% off):{' '}
+                          {formatPlanPriceNgn(Math.round(plan.price * 0.8))}
+                        </div>
+                      ) : null}
                     </td>
                     <td className="px-4 py-3 text-slate-700">
                       {plan.duration_days} day
