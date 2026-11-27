@@ -7,7 +7,10 @@ export default function RolesPage() {
 
   const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ['admin-roles'],
-    queryFn: fetchRoles,
+    queryFn: async () => {
+      const result = await fetchRoles()
+      return result.data
+    },
   })
 
   const roles = data ?? []

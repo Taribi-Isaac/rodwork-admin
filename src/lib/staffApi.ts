@@ -8,6 +8,7 @@ export type StaffMember = {
   account_status: string
   roles: string[]
   role: string | null
+  is_super_administrator?: boolean
   created_at: string | null
 }
 
@@ -23,9 +24,18 @@ export async function fetchStaff(): Promise<StaffMember[]> {
   return data.data
 }
 
-export async function fetchRoles(): Promise<StaffRole[]> {
-  const { data } = await api.get<{ data: StaffRole[] }>('/admin/roles')
-  return data.data
+export async function fetchRoles(): Promise<{
+  data: StaffRole[]
+  active_super_admin_count: number
+}> {
+  const { data } = await api.get<{
+    data: StaffRole[]
+    active_super_admin_count?: number
+  }>('/admin/roles')
+  return {
+    data: data.data,
+    active_super_admin_count: data.active_super_admin_count ?? 0,
+  }
 }
 
 export async function createStaff(payload: {
@@ -54,6 +64,17 @@ export async function updateStaff(
     payload,
   )
   return data.staff
+}
+
+export async function resetStaffPassword(
+  id: number,
+  newPassword: string,
+): Promise<{ success: boolean }> {
+  const { data } = await api.post<{ success: boolean }>(
+    `/admin/staff/${id}/reset-password`,
+    { new_password: newPassword },
+  )
+  return data
 }
 
 export async function deactivateStaff(id: number): Promise<StaffMember> {

@@ -61,6 +61,8 @@ export type ProviderDetail = {
   is_discoverable: boolean
   is_premium?: boolean
   premium_expires_at?: string | null
+  profile_photo_url?: string | null
+  business_photo_url?: string | null
   created_at: string | null
   user: {
     id: number | null

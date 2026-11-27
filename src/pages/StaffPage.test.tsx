@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { render, screen, waitFor } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { AuthProvider } from '../contexts/AuthContext'
 import { api } from '../lib/api'
@@ -24,6 +24,7 @@ vi.mock('../lib/staffApi', () => ({
   fetchRoles: vi.fn(),
   createStaff: vi.fn(),
   updateStaff: vi.fn(),
+  resetStaffPassword: vi.fn(),
   deactivateStaff: vi.fn(),
 }))
 
@@ -65,20 +66,23 @@ describe('StaffPage', () => {
         created_at: null,
       },
     ])
-    vi.mocked(staffApi.fetchRoles).mockResolvedValue([
-      {
-        id: 2,
-        name: 'Moderator',
-        is_super_administrator: false,
-        permissions: ['moderation.review'],
-      },
-      {
-        id: 1,
-        name: 'Super Administrator',
-        is_super_administrator: true,
-        permissions: [],
-      },
-    ])
+    vi.mocked(staffApi.fetchRoles).mockResolvedValue({
+      data: [
+        {
+          id: 2,
+          name: 'Moderator',
+          is_super_administrator: false,
+          permissions: ['moderation.review'],
+        },
+        {
+          id: 1,
+          name: 'Super Administrator',
+          is_super_administrator: true,
+          permissions: [],
+        },
+      ],
+      active_super_admin_count: 1,
+    })
 
     const client = new QueryClient({
       defaultOptions: { queries: { retry: false } },
@@ -97,5 +101,122 @@ describe('StaffPage', () => {
     })
     expect(screen.getByText('ada@rodwork.com')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: /add staff/i })).toBeInTheDocument()
+  })
+
+  it('opens password reset modal and calls reset endpoint', async () => {
+    vi.mocked(staffApi.fetchStaff).mockResolvedValue([
+      {
+        id: 9,
+        name: 'Mod User',
+        email: 'mod@rodwork.com',
+        phone: null,
+        account_status: 'active',
+        roles: ['Moderator'],
+        role: 'Moderator',
+        created_at: null,
+      },
+    ])
+    vi.mocked(staffApi.fetchRoles).mockResolvedValue({
+      data: [
+        {
+          id: 2,
+          name: 'Moderator',
+          is_super_administrator: false,
+          permissions: ['moderation.review'],
+        },
+      ],
+      active_super_admin_count: 1,
+    })
+    vi.mocked(staffApi.resetStaffPassword).mockResolvedValue({ success: true })
+
+    const client = new QueryClient({
+      defaultOptions: { queries: { retry: false } },
+    })
+    render(
+      <QueryClientProvider client={client}>
+        <AuthProvider>
+          <StaffPage />
+        </AuthProvider>
+      </QueryClientProvider>,
+    )
+
+    await waitFor(() => {
+      expect(screen.getByTestId('reset-password-9')).toBeInTheDocument()
+    })
+    fireEvent.click(screen.getByTestId('reset-password-9'))
+    fireEvent.change(screen.getByTestId('reset-password-input'), {
+      target: { value: 'NewSecure1' },
+    })
+    fireEvent.click(screen.getByTestId('reset-password-submit'))
+
+    await waitFor(() => {
+      expect(staffApi.resetStaffPassword).toHaveBeenCalledWith(9, 'NewSecure1')
+    })
+  })
+
+  it('opens role change modal and updates role', async () => {
+    vi.mocked(staffApi.fetchStaff).mockResolvedValue([
+      {
+        id: 9,
+        name: 'Mod User',
+        email: 'mod@rodwork.com',
+        phone: null,
+        account_status: 'active',
+        roles: ['Moderator'],
+        role: 'Moderator',
+        created_at: null,
+      },
+    ])
+    vi.mocked(staffApi.fetchRoles).mockResolvedValue({
+      data: [
+        {
+          id: 2,
+          name: 'Moderator',
+          is_super_administrator: false,
+          permissions: ['moderation.review'],
+        },
+        {
+          id: 3,
+          name: 'Operations',
+          is_super_administrator: false,
+          permissions: ['staff.manage'],
+        },
+      ],
+      active_super_admin_count: 1,
+    })
+    vi.mocked(staffApi.updateStaff).mockResolvedValue({
+      id: 9,
+      name: 'Mod User',
+      email: 'mod@rodwork.com',
+      phone: null,
+      account_status: 'active',
+      roles: ['Operations'],
+      role: 'Operations',
+      created_at: null,
+    })
+
+    const client = new QueryClient({
+      defaultOptions: { queries: { retry: false } },
+    })
+    render(
+      <QueryClientProvider client={client}>
+        <AuthProvider>
+          <StaffPage />
+        </AuthProvider>
+      </QueryClientProvider>,
+    )
+
+    await waitFor(() => {
+      expect(screen.getByTestId('change-role-9')).toBeInTheDocument()
+    })
+    fireEvent.click(screen.getByTestId('change-role-9'))
+    fireEvent.change(screen.getByTestId('change-role-select'), {
+      target: { value: 'Operations' },
+    })
+    fireEvent.click(screen.getByTestId('change-role-submit'))
+
+    await waitFor(() => {
+      expect(staffApi.updateStaff).toHaveBeenCalledWith(9, { role: 'Operations' })
+    })
   })
 })

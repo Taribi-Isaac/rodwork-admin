@@ -70,6 +70,22 @@ export default function ProviderDetailPage() {
             ← Providers
           </Link>
           <div className="mt-2 flex flex-wrap items-center gap-3">
+            {data.profile_photo_url ? (
+              <img
+                src={data.profile_photo_url}
+                alt=""
+                className="h-14 w-14 rounded-full object-cover"
+                data-testid="provider-profile-photo"
+              />
+            ) : (
+              <div
+                className="flex h-14 w-14 items-center justify-center rounded-full bg-slate-200 text-lg font-bold text-slate-700"
+                data-testid="provider-profile-photo-placeholder"
+                aria-hidden
+              >
+                {(data.display_name?.trim()?.[0] || 'P').toUpperCase()}
+              </div>
+            )}
             <h2 className="text-2xl font-semibold text-slate-900">
               {data.display_name || 'Unnamed provider'}
             </h2>
@@ -82,6 +98,19 @@ export default function ProviderDetailPage() {
               </span>
             ) : null}
           </div>
+          {data.business_photo_url ? (
+            <div className="mt-3">
+              <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                Business photo
+              </p>
+              <img
+                src={data.business_photo_url}
+                alt=""
+                className="mt-2 h-28 w-40 rounded-lg object-cover"
+                data-testid="provider-business-photo"
+              />
+            </div>
+          ) : null}
           <div className="mt-2 flex flex-wrap items-center gap-3">
             <StateBadge state={data.onboarding_state} />
             <span className="text-sm text-slate-600">
