@@ -13,13 +13,14 @@ describe('DashboardPage', () => {
     vi.mocked(dashboardApi.fetchDashboard).mockReset()
   })
 
-  it('renders five statistic cards', async () => {
+  it('renders dashboard statistic cards', async () => {
     vi.mocked(dashboardApi.fetchDashboard).mockResolvedValue({
       total_customers: 12,
       total_providers: 8,
       active_providers: 5,
       pending_reports: 2,
       total_reviews: 20,
+      pending_closures: 1,
     })
 
     const client = new QueryClient({
@@ -40,5 +41,6 @@ describe('DashboardPage', () => {
     expect(screen.getByText('Active Providers')).toBeInTheDocument()
     expect(screen.getByText('Pending Reports')).toBeInTheDocument()
     expect(screen.getByText('Reviews')).toBeInTheDocument()
+    expect(screen.getByText('Pending Closures')).toBeInTheDocument()
   })
 })

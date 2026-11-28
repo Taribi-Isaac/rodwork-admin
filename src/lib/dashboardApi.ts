@@ -6,6 +6,7 @@ export type DashboardStats = {
   active_providers: number
   pending_reports: number
   total_reviews: number
+  pending_closures: number
 }
 
 export async function fetchDashboard(): Promise<DashboardStats> {

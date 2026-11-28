@@ -13,6 +13,7 @@ const NAV_ITEMS: NavItem[] = [
   { label: 'Providers', to: '/providers', permission: 'provider.suspend' },
   { label: 'Taxonomy', to: '/taxonomy', permission: 'taxonomy.manage' },
   { label: 'Reports', to: '/reports', permission: 'moderation.review' },
+  { label: 'Closures', to: '/closures', permission: 'moderation.review' },
   { label: 'Staff', to: '/staff', permission: 'staff.manage' },
   { label: 'Roles', to: '/roles', permission: 'staff.manage' },
   { label: 'Plans', to: '/plans', permission: 'config.manage' },

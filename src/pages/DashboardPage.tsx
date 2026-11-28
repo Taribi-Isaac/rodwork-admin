@@ -31,6 +31,11 @@ const CARDS: {
     label: 'Reviews',
     accent: 'from-violet-500 to-fuchsia-400',
   },
+  {
+    key: 'pending_closures',
+    label: 'Pending Closures',
+    accent: 'from-rose-500 to-red-400',
+  },
 ]
 
 export default function DashboardPage() {
