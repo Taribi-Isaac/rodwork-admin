@@ -31,7 +31,7 @@ describe('LoginPage', () => {
         token: 'test-token',
         user: {
           id: 1,
-          email: 'admin@rodwork.com',
+          email: 'admin@rodworkapp.com',
           phone: '+2348000000000',
           account_status: 'active',
           roles: ['Super Administrator'],
@@ -60,13 +60,13 @@ describe('LoginPage', () => {
     expect(screen.getByLabelText(/email/i)).toBeInTheDocument()
     expect(screen.getByLabelText(/password/i)).toBeInTheDocument()
 
-    await user.type(screen.getByLabelText(/email/i), 'admin@rodwork.com')
+    await user.type(screen.getByLabelText(/email/i), 'admin@rodworkapp.com')
     await user.type(screen.getByLabelText(/password/i), 'password')
     await user.click(screen.getByRole('button', { name: /sign in/i }))
 
     await waitFor(() => {
       expect(api.post).toHaveBeenCalledWith('/admin/login', {
-        email: 'admin@rodwork.com',
+        email: 'admin@rodworkapp.com',
         password: 'password',
       })
     })

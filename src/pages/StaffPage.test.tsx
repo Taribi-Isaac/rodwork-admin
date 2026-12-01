@@ -36,7 +36,7 @@ describe('StaffPage', () => {
       'rodwork_admin_user',
       JSON.stringify({
         id: 1,
-        email: 'admin@rodwork.com',
+        email: 'admin@rodworkapp.com',
         phone: null,
         account_status: 'active',
         roles: ['Super Administrator'],
@@ -58,7 +58,7 @@ describe('StaffPage', () => {
       {
         id: 1,
         name: 'Ada Admin',
-        email: 'ada@rodwork.com',
+        email: 'ada@rodworkapp.com',
         phone: null,
         account_status: 'active',
         roles: ['Moderator'],
@@ -99,7 +99,7 @@ describe('StaffPage', () => {
     await waitFor(() => {
       expect(screen.getByText('Ada Admin')).toBeInTheDocument()
     })
-    expect(screen.getByText('ada@rodwork.com')).toBeInTheDocument()
+    expect(screen.getByText('ada@rodworkapp.com')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: /add staff/i })).toBeInTheDocument()
   })
 
@@ -108,7 +108,7 @@ describe('StaffPage', () => {
       {
         id: 9,
         name: 'Mod User',
-        email: 'mod@rodwork.com',
+        email: 'mod@rodworkapp.com',
         phone: null,
         account_status: 'active',
         roles: ['Moderator'],
@@ -159,7 +159,7 @@ describe('StaffPage', () => {
       {
         id: 9,
         name: 'Mod User',
-        email: 'mod@rodwork.com',
+        email: 'mod@rodworkapp.com',
         phone: null,
         account_status: 'active',
         roles: ['Moderator'],
@@ -187,7 +187,7 @@ describe('StaffPage', () => {
     vi.mocked(staffApi.updateStaff).mockResolvedValue({
       id: 9,
       name: 'Mod User',
-      email: 'mod@rodwork.com',
+      email: 'mod@rodworkapp.com',
       phone: null,
       account_status: 'active',
       roles: ['Operations'],
