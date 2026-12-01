@@ -11,6 +11,14 @@ node_modules
 dist
 dist-ssr
 *.local
+.env
+.env.staging
+.env.production
+!.env.example
+!.env.staging.example
+!.env.production.example
+*.keystore
+*.jks
 
 # Editor directories and files
 .vscode/*
