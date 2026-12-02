@@ -13,6 +13,7 @@ import ProvidersPage from './pages/ProvidersPage'
 import ReportsPage from './pages/ReportsPage'
 import RolesPage from './pages/RolesPage'
 import ClosuresPage from './pages/ClosuresPage'
+import SettingsPage from './pages/SettingsPage'
 import StaffPage from './pages/StaffPage'
 import TaxonomyPage from './pages/TaxonomyPage'
 
@@ -46,10 +47,7 @@ export default function App() {
                 <Route path="staff" element={<StaffPage />} />
                 <Route path="roles" element={<RolesPage />} />
                 <Route path="plans" element={<PlansPage />} />
-                <Route
-                  path="settings"
-                  element={<Placeholder title="Settings" />}
-                />
+                <Route path="settings" element={<SettingsPage />} />
               </Route>
             </Route>
             <Route path="*" element={<Navigate to="/" replace />} />
@@ -58,14 +56,5 @@ export default function App() {
         <Toaster position="top-right" />
       </AuthProvider>
     </QueryClientProvider>
-  )
-}
-
-function Placeholder({ title }: { title: string }) {
-  return (
-    <div>
-      <h2 className="text-xl font-semibold text-slate-900">{title}</h2>
-      <p className="mt-2 text-sm text-slate-600">Coming soon.</p>
-    </div>
   )
 }
