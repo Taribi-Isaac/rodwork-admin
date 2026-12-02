@@ -135,6 +135,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const login = useCallback(
     async (email: string, password: string) => {
+      // Sanctum CSRF cookie (path is outside /api — override axios baseURL)
+      await api.get('/sanctum/csrf-cookie', {
+        baseURL: import.meta.env.VITE_API_BASE_URL ?? '',
+      })
       const { data } = await api.post<{ token: string; user: AdminUser }>(
         '/admin/login',
         { email, password },
