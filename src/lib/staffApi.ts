@@ -15,6 +15,9 @@ export type StaffMember = {
 export type StaffRole = {
   id: number
   name: string
+  description?: string | null
+  staff_count?: number
+  protected?: boolean
   is_super_administrator: boolean
   permissions: string[]
 }
